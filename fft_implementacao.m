@@ -20,41 +20,41 @@ Xo = fft(x)
 
 N = length(x);
 
-% pasta onde as imagens serão salvas (a mesma do script)
+% pasta onde as imagens serao salvas (a mesma do script)
 pasta = fileparts(mfilename('fullpath'));
 if isempty(pasta)
   pasta = pwd;   % se rodar fora de um arquivo, usa a pasta atual
 end
 
 % ===== Imagem 1: sinal de entrada x[n]
-figure('Position', [100 100 400 280]);
-h0 = stem(0:N-1, x, 'filled', 'LineWidth', 1.2);
-set(h0, 'MarkerSize', 3);
+figure('Position', [100 100 640 440]);
+h0 = stem(0:N-1, x, 'filled', 'LineWidth', 1.6);
+set(h0, 'MarkerSize', 4);
 xlim([-0.5, N-0.5]);
 ylim([0, 1.15*max(x)]);
 xticks(0:N-1);
 xlabel('n'); ylabel('x[n]'); grid on; box off;
 title('Sinal de entrada');
-set(gca, 'FontSize', 10);
+set(gca, 'FontSize', 13);
 
 arquivo1 = fullfile(pasta, 'entrada_4pontos.png');
-print(arquivo1, '-dpng', '-S400,280');
+print(arquivo1, '-dpng', '-S640,440');
 printf('Figura salva em: %s\n', arquivo1);
 
 % ===== Imagem 2: espectro |X[k]|
-figure('Position', [550 100 400 280]);
-h1 = stem(0:N-1, abs(X), 'filled', 'LineWidth', 1.2); hold on;
-set(h1, 'MarkerSize', 3);
-h2 = plot(0:N-1, abs(Xo), 'o', 'LineWidth', 0.8);
-set(h2, 'MarkerSize', 5);
+figure('Position', [760 100 640 440]);
+h1 = stem(0:N-1, abs(X), 'filled', 'LineWidth', 1.6); hold on;
+set(h1, 'MarkerSize', 4);
+h2 = plot(0:N-1, abs(Xo), 'o', 'LineWidth', 1.1);
+set(h2, 'MarkerSize', 7);
 xlim([-0.5, N-0.5]);
 ylim([0, 1.15*max(abs(X))]);
 xticks(0:N-1);
 xlabel('k'); ylabel('|X[k]|'); grid on; box off;
 title('Espectro');
 legend('fft\_dit(x)', 'fft(x)', 'Location', 'northeast');
-set(gca, 'FontSize', 10);
+set(gca, 'FontSize', 13);
 
 arquivo2 = fullfile(pasta, 'espectro_4pontos.png');
-print(arquivo2, '-dpng', '-S400,280');
+print(arquivo2, '-dpng', '-S640,440');
 printf('Figura salva em: %s\n', arquivo2);
