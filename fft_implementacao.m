@@ -23,3 +23,12 @@ stem(0:7, abs(X), 'filled', 'LineWidth', 2); hold on;
 plot(0:7, abs(Xo), 'o', 'MarkerSize', 10, 'LineWidth', 1.5);
 xlabel('k'); ylabel('|X[k]|'); grid on;
 legend('fft\_dit(x)', 'fft(x)');
+
+% salva a figura na mesma pasta do script
+pasta = fileparts(mfilename('fullpath'));
+if isempty(pasta)
+  pasta = pwd;   % se rodar fora de um arquivo, usa a pasta atual
+end
+arquivo = fullfile(pasta, 'espectro_fft.png');
+print(arquivo, '-dpng', '-r200');
+printf('Figura salva em: %s\n', arquivo);
